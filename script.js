@@ -93,6 +93,8 @@ document.getElementById("hint-button").disabled = false;
 
     document.getElementById("feedback").textContent = "";
     document.getElementById("explanation").textContent = "";
+    document.getElementById("reflection-box").style.display = "none";
+document.getElementById("reflection-question").textContent = "";
 
     document.getElementById("next-button").disabled = true;
 
@@ -143,6 +145,19 @@ document.getElementById("hint-button").disabled = true;
     explanation.innerHTML =
         "<strong>Pembahasan:</strong><br>" +
         question.explanation;
+// REFLEKSI PEMBELAJARAN
+const reflectionBox = document.getElementById("reflection-box");
+const reflectionQuestion = document.getElementById("reflection-question");
+
+reflectionBox.style.display = "block";
+
+if (selectedAnswer === question.answer) {
+    reflectionQuestion.textContent =
+        "Mengapa langkah penyelesaian tersebut dapat menghasilkan jawaban yang benar? Coba jelaskan kembali dengan bahasamu sendiri.";
+} else {
+    reflectionQuestion.textContent =
+        "Bagian mana yang membuat jawabanmu belum tepat? Coba perhatikan kembali pembahasan dan pikirkan langkah  yang seharusnya dilakukan.";
+}
 
     buttons.forEach(function(button, index) {
         button.disabled = true;
@@ -191,6 +206,7 @@ function showResult() {
     document.getElementById("hint-text").style.display = "none";
     document.getElementById("feedback").style.display = "none";
     document.getElementById("explanation").style.display = "none";
+    document.getElementById("reflection-box").style.display = "none";
     document.getElementById("next-button").style.display = "none";
 
     // Menampilkan hasil akhir
